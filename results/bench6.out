@@ -1,0 +1,84 @@
+================================================================================================
+TEST 1 (R2-6 / FATAL-B1): Cut-Cell Rigid Rotation u=(y,-x) & Shear u=(y,0) Exactness (2D & 3D)
+================================================================================================
+
+--- 1A. 2D Straight, Diagonal, and Circular Cuts across eps in {0.5, 1e-2, 1e-6} ---
+  Geometry               |     eps | comm_res | P1_repro | ||eps_G||_F | |G-grad|_inf |  s_G(rot) | |u~-g|_GD
+  Straight cut 4x4       | 5.0e-01 |  4.4e-16 |  6.7e-16 |    3.77e-15 |     2.66e-15 |  8.24e-16 |  5.69e-16
+  Straight cut 4x4       | 1.0e-02 |  4.4e-16 |  6.7e-16 |    3.77e-15 |     2.66e-15 |  8.18e-16 |  3.81e-16
+  Straight cut 4x4       | 1.0e-06 |  4.4e-16 |  6.7e-16 |    3.77e-15 |     2.66e-15 |  8.18e-16 |  3.69e-16
+  Diagonal cut 4x4       | 5.0e-01 |  4.4e-16 |  8.9e-16 |    3.47e-15 |     2.66e-15 |  8.15e-16 |  5.90e-16
+  Diagonal cut 4x4       | 1.0e-02 |  4.4e-16 |  8.9e-16 |    3.47e-15 |     2.66e-15 |  6.52e-16 |  4.28e-16
+  Diagonal cut 4x4       | 1.0e-06 |  4.4e-16 |  8.9e-16 |    3.47e-15 |     2.66e-15 |  6.46e-16 |  4.06e-16
+  Circle 64-gon 8x8      | 5.0e-01 |  3.6e-15 |  1.7e-15 |    1.07e-14 |     7.99e-15 |  1.52e-15 |  7.17e-16
+  Circle 64-gon 8x8      | 1.0e-02 |  1.8e-15 |  1.8e-15 |    1.14e-14 |     8.88e-15 |  1.69e-15 |  6.98e-16
+  Circle 64-gon 8x8      | 1.0e-06 |  1.8e-15 |  1.8e-15 |    1.14e-14 |     8.88e-15 |  1.38e-15 |  5.32e-16
+
+--- 1B. 3D Baffled & Sliver-Cut Rigid Rotation u=(y,-x,0) & Shear u=(z,0,0) ---
+  3D Baffle+Sliver 3x3x6 | eps=5.0e-01 | comm_res=2.7e-15 | P1_repro=3.3e-15 | max||eps_G||_F=3.34e-15 | max|G-grad|=2.66e-15 | max_path=1
+  3D Baffle+Sliver 3x3x6 | eps=1.0e-02 | comm_res=2.7e-15 | P1_repro=3.1e-15 | max||eps_G||_F=3.34e-15 | max|G-grad|=2.66e-15 | max_path=1
+  3D Baffle+Sliver 3x3x6 | eps=1.0e-06 | comm_res=2.7e-15 | P1_repro=3.1e-15 | max||eps_G||_F=3.34e-15 | max|G-grad|=2.66e-15 | max_path=1
+
+--- 1C. Cut-Cell [P_1]^d PDE Patch Test (NonSym (b_h, b_0), g_u = g_p = 0) ---
+  DiagCut 6x6 Stokes (y,0)   | mom_res=4.26e-14 | u_L2=4.10e-16 | p_L2=2.34e-14
+  DiagCut 6x6 Stokes (y,-x)  | mom_res=5.68e-14 | u_L2=7.44e-16 | p_L2=3.08e-14
+  Circle 8x8 Herrmann (y,x)  | mom_res=5.68e-14 | u_L2=6.50e-16 | p_L2=7.01e-14
+
+================================================================================================
+TEST 2 (R2-6): Actual p=1 Lifted Weak-Gradient Stokes PDE Solves (g_u = g_p = 0, Aggregate h_perp)
+================================================================================================
+
+--- 2A. Corner-Sliver Sweep (Domain (0, 5/6 + eps*h)^2 on 6x6 grid, g_u = g_p = 0) ---
+       eps |      u_L2 |   u_H1(G) |      p_L2 |   beta_h | kappa_2(A) | ||div u||_sym | ||div u||_b0
+   5.0e-01 | 9.251e-02 | 3.322e-01 | 8.027e+00 |   0.1797 |   3.61e+02 |      6.73e-02 |     1.84e-15
+   1.0e-01 | 9.590e-02 | 3.089e-01 | 9.567e+00 |   0.2590 |   2.04e+02 |      5.00e-02 |     1.80e-15
+   1.0e-02 | 9.904e-02 | 3.009e-01 | 9.910e+00 |   0.2597 |   1.73e+02 |      4.90e-02 |     2.51e-15
+   1.0e-04 | 9.939e-02 | 3.000e-01 | 9.933e+00 |   0.2597 |   1.70e+02 |      4.91e-02 |     1.68e-15
+   1.0e-06 | 9.940e-02 | 2.999e-01 | 9.934e+00 |   0.2597 |   1.70e+02 |      4.91e-02 |     2.51e-15
+
+--- 2B. h-Convergence on Diagonal Cut & Circular Cut (p=1 Lifted G_h, g_u = g_p = 0) ---
+
+  Geometry: Diagonal-Cut Pentagon
+    nx |      u_L2   ord |   u_H1(G)   ord |      p_L2   ord |  beta_h |   kappa_2 |    comm
+     6 | 1.515e-01   nan | 3.800e-01   nan | 1.888e+01   nan |  0.2105 |  4.49e+02 | 2.7e-15
+    12 | 3.439e-02  2.14 | 1.670e-01  1.19 | 4.419e+00  2.10 |  0.1986 |  2.60e+03 | 5.3e-15
+    24 | 6.505e-03  2.40 | 6.825e-02  1.29 | 7.905e-01  2.48 |  0.2105 |  1.05e+04 | 1.1e-14
+
+  Geometry: Circle (64-gon, R=0.42)
+    nx |      u_L2   ord |   u_H1(G)   ord |      p_L2   ord |  beta_h |   kappa_2 |    comm
+     6 | 1.864e-01   nan | 4.539e-01   nan | 3.323e+01   nan |  0.2103 |  2.14e+02 | 2.7e-15
+    12 | 6.172e-02  1.59 | 2.256e-01  1.01 | 6.719e+00  2.31 |  0.1907 |  1.90e+03 | 7.1e-15
+    24 | 1.844e-02  1.74 | 1.004e-01  1.17 | 3.974e+00  0.76 |  0.2536 |  5.15e+03 | 1.4e-14
+
+--- 2C. Zero-Thickness Baffle (delta_gap = 0, slit y=0.503 cutting odd row, p=1 Lifted G_h) ---
+  Baffle  5x 5 | u_L2=4.051e-01 | u_H1=1.020e+00 | p_L2=8.899e+00 | beta_h=0.0732 | leak_u=0.00e+00 | leak_p=0.00e+00
+  Baffle 10x10 | u_L2=1.667e-01 | u_H1=3.561e-01 | p_L2=5.343e-01 | beta_h=0.1807 | leak_u=0.00e+00 | leak_p=0.00e+00
+  Baffle 20x20 | u_L2=4.056e-02 | u_H1=1.579e-01 | p_L2=1.016e-01 | beta_h=0.2095 | leak_u=0.00e+00 | leak_p=0.00e+00
+
+--- 2D. Actual 3D Baffled & Sliver-Cut p=1 Lifted Stokes PDE Solve (g_u = g_p = 0) ---
+  3D Baffle 3x3x6 eps=5.0e-01 | u_L2=4.109e-01 | p_L2=7.871e+00 | beta_h=0.0587 | kappa_2=4.35e+02 | leak_u=0.00e+00 | leak_p=0.00e+00
+  3D Baffle 3x3x6 eps=1.0e-02 | u_L2=1.870e-01 | p_L2=1.027e+00 | beta_h=0.0978 | kappa_2=2.91e+02 | leak_u=0.00e+00 | leak_p=0.00e+00
+  3D Baffle 3x3x6 eps=1.0e-06 | u_L2=1.863e-01 | p_L2=1.017e+00 | beta_h=0.0978 | kappa_2=2.90e+02 | leak_u=0.00e+00 | leak_p=0.00e+00
+
+================================================================================================
+TEST 3 (R2-6 / Benchmark B5): Branched Cut Herrmann Elasticity (lambda/mu -> 5e4, nu -> 0.49999)
+================================================================================================
+
+--- 3A. Cut-Uniform Broken Korn Coercivity (Corner Sliver, p=1 Herrmann) ---
+  eps=5.0e-01 | lmin(A_H)=1.2783e+00 | kappa_2(A_H)=2.71e+02 | Korn ratio c_K = min(A_H/A_S) = 0.9553 | direct c_K = 1.9572
+  eps=1.0e-01 | lmin(A_H)=1.4530e+00 | kappa_2(A_H)=1.53e+02 | Korn ratio c_K = min(A_H/A_S) = 0.9324 | direct c_K = 1.9922
+  eps=1.0e-02 | lmin(A_H)=1.4997e+00 | kappa_2(A_H)=1.31e+02 | Korn ratio c_K = min(A_H/A_S) = 0.9194 | direct c_K = 2.0065
+  eps=1.0e-04 | lmin(A_H)=1.5048e+00 | kappa_2(A_H)=1.28e+02 | Korn ratio c_K = min(A_H/A_S) = 0.9178 | direct c_K = 2.0076
+  eps=1.0e-06 | lmin(A_H)=1.5049e+00 | kappa_2(A_H)=1.28e+02 | Korn ratio c_K = min(A_H/A_S) = 0.9177 | direct c_K = 2.0076
+
+--- 3B. Locking Immunity & Zero Cross-Slit Leakage on Branched Cut Domain (L=0.92, slit y=0.463) ---
+   lambda/mu |       nu |  u_L2(top) |  u_H1(top) |  p_L2(top) |  beta_h | leak_u(bot) | leak_p(bot)
+     1.0e+00 |  0.25000 |  5.703e-02 |  2.575e-01 |  5.881e-01 |  0.1675 |    0.00e+00 |    0.00e+00
+     1.0e+02 |  0.49505 |  5.704e-02 |  2.581e-01 |  6.902e+00 |  0.1675 |    0.00e+00 |    0.00e+00
+     1.0e+04 |  0.49995 |  5.783e-02 |  2.587e-01 |  7.952e+00 |  0.1675 |    0.00e+00 |    0.00e+00
+     5.0e+04 |  0.49999 |  5.784e-02 |  2.587e-01 |  7.961e+00 |  0.1675 |    0.00e+00 |    0.00e+00
+
+--- 3C. Benchmark B5 Convergence & p=2 Comparison at lambda/mu = 5e4 (nu = 0.49999) ---
+  p=1 Lifted  8x 8 (lam=5e4) | u_L2=5.784e-02 | u_H1=2.587e-01 | p_L2=7.961e+00 | beta_h=0.1675 | leak_u=0.00e+00
+  p=1 Lifted 16x16 (lam=5e4) | u_L2=1.375e-02 | u_H1=1.162e-01 | p_L2=2.744e+00 | beta_h=0.1414 | leak_u=0.00e+00
+  p=2 LocalComm 8x8 (lam=5e4) | u_L2=1.570e-02 | u_H1=9.922e-02 | p_L2=1.039e+01 | beta_h=0.0917 | leak=0.00e+00 | comm=7.1e-15

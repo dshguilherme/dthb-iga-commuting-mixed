@@ -1,0 +1,33 @@
+======================================================================================================================
+SUPPLEMENT 1 (R2-8): TAPERED FILM (t1/t2=20, h-refinement along x) & LONG RESERVOIR+FILM
+======================================================================================================================
+
+--- Tapered Thin Film (t1/t2 = 20, t1 = 1.0*hy -> t2 = 0.05*hy, p = 3, ZERO oracle) ---
+ nx |             Rule | roots/V | Kmax |   Q/Q_lub | beta/b_cont |  kappa_raw |  kappa_QR
+  8 |    Global mu_max |  14/16  |    1 |   0.14488 |      7.4978 |   9.04e+10 |  3.05e+02
+  8 | Local 2-hop Rrel |  16/16  |    0 |   0.39465 |      7.1261 |   1.38e+12 |  2.10e+02
+ 16 |    Global mu_max |  28/32  |    2 |   0.23666 |      7.4584 |   2.43e+12 |  7.60e+03
+ 16 | Local 2-hop Rrel |  32/32  |    0 |   0.88283 |      8.5453 |   1.79e+13 |  1.37e+02
+ 24 |    Global mu_max |  44/48  |    2 |   0.45884 |      7.6594 |   1.19e+13 |  6.23e+03
+ 24 | Local 2-hop Rrel |  48/48  |    0 |   0.96923 |      8.6704 |   4.63e+13 |  1.01e+02
+
+--- Long Reservoir + Thin Film (t/hy = 0.05, 16x8 grid, L_film = 0.75, 12 film columns) ---
+ p |             Rule | roots/V | Kmax |   Q/Q_lub | beta/b_cont |  kappa_raw |  kappa_QR
+ 2 |    Global mu_max |  24/48  |   12 |   1.23316 |      0.9562 |   3.38e+08 |  1.99e+05
+ 2 | Local 1-hop Rrel |  46/48  |    1 |   0.36210 |      0.7829 |   2.05e+10 |  8.49e+01
+ 3 |    Global mu_max |  24/48  |   12 |   0.29928 |      1.0877 |   3.20e+11 |  1.65e+07
+ 3 | Local 1-hop Rrel |  46/48  |    1 |   0.34501 |      0.6550 |   2.15e+15 |  1.04e+03
+
+======================================================================================================================
+SUPPLEMENT 2 (R2-9): EXPLICIT H3 COUNTEREXAMPLE (VIOLATING (p-1)-BUFFER) & p=1 HANGING-EDGE REPAIR
+======================================================================================================================
+p=2 | Only (0,0) refined (violates H2)                           | |Mq|=12 rk(E_mq_R)=12 smin/smax=5.87e-01 | D_MS=0.0e+00
+p=3 | Only (0,0) refined (violates H2)                           | |Mq|=19 rk(E_mq_R)=19 smin/smax=2.28e-01 | D_MS=0.0e+00
+p=2 | All 4 root coarse cells refined (cut coarse -> violates H2) | |Mq|=21 rk(E_mq_R)=21 smin/smax=7.25e-01 | D_MS=0.0e+00
+p=3 | All 4 root coarse cells refined (cut coarse -> violates H2) | |Mq|=28 rk(E_mq_R)=28 smin/smax=2.38e-01 | D_MS=0.0e+00
+p=2 | All cut + 1-ring refined (satisfies H2)                    | |Mq|=25 rk(E_mq_R)=25 smin/smax=1.00e+00 | D_MS=0.0e+00
+p=3 | All cut + 1-ring refined (satisfies H2)                    | |Mq|=36 rk(E_mq_R)=36 smin/smax=1.00e+00 | D_MS=0.0e+00
+
+--- p=1 Hanging-Edge Trap (interior-only refinement) vs H2-local Transition Repair ---
+p=1 | Unbuffered interior-only (TRAP!)             | |Sq|/|Su|= 5/10 | rk= 4/5  | smin_W=0.000 | cond_W=1732050807568877056.00
+p=1 | H2-local (buffer ONLY transition cut cells)  | |Sq|/|Su|=11/22 | rk=11/11 | smin_W=0.758 | cond_W=  2.99

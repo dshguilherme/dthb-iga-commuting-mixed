@@ -1,0 +1,87 @@
+================================================================================================
+TEST 1 (R2-5 / R2-4): Strictly Local D_SS^loc Support Radius, Zero Gamma_N Tail Leakage, & Flux Gram Matrix
+================================================================================================
+
+--- 1A. Global D_SS^# vs Strictly Local D_SS^loc on 10x10 Circle (Gamma_N = right arc x > 0.78) ---
+   p | Method         |  comm_res |  rinv_res |    poly_u | max_hop | max|tail on Gamma_N| (left masters x<0.3)
+   1 | Global D_SS^#  |  7.99e-15 |  4.44e-16 |  9.99e-16 |  global |                                 1.579e-04
+   1 | Local D_SS^loc |  3.55e-15 |  4.44e-16 |  6.66e-16 |       1 |                                 0.000e+00
+   2 | Global D_SS^#  |  2.13e-14 |  6.66e-16 |  4.44e-15 |  global |                                 2.331e-06
+   2 | Local D_SS^loc |  2.13e-14 |  4.44e-16 |  6.78e-15 |       1 |                                 0.000e+00
+
+--- 1B. Coarsened Neumann Macro-Patch Flux Gram Matrix G_{R,R'} (8x16 grid, cut Gamma_N at x=0.91) ---
+  p=1 | patch width M=1h (16 patches) | min diag=0.0175 | max off-diag row sum=0.0000 | cond(G_norm)=1.0000 | diag_dom=YES
+  p=1 | patch width M=2h ( 8 patches) | min diag=0.0175 | max off-diag row sum=0.0000 | cond(G_norm)=1.0000 | diag_dom=YES
+  p=1 | patch width M=4h ( 4 patches) | min diag=0.0175 | max off-diag row sum=0.0000 | cond(G_norm)=1.0000 | diag_dom=YES
+  p=2 | patch width M=1h (16 patches) | min diag=0.0012 | max off-diag row sum=1.0000 | cond(G_norm)=19.6424 | diag_dom=NO
+  p=2 | patch width M=2h ( 8 patches) | min diag=0.0025 | max off-diag row sum=0.0000 | cond(G_norm)=1.0000 | diag_dom=YES
+  p=2 | patch width M=4h ( 4 patches) | min diag=0.0025 | max off-diag row sum=0.0000 | cond(G_norm)=1.0000 | diag_dom=YES
+
+================================================================================================
+TEST 2 (R2-5): Mixed Dirichlet-Neumann Inf-Sup (g_u = g_p = 0, NO C_mean) — Master Cut Cells & Curved Gamma_N
+================================================================================================
+
+--- 2A. Corner-Sliver Mixed-BC Sweep (Omega=(0, 0.75+eps*h)^2 on 4x4 grid, Gamma_N = right cut face) ---
+        Tests eta0 = 0.99 (all Gamma_N cut cells slaved), 0.50 & 0.25 (MASTER cut cells on Gamma_N!)
+
+  p = 1 (g_u = g_p = 0, strictly local D_SS^loc, aggregate h_{perp,A(r)}):
+       eps |     eta0=0.99 (mN) |     eta0=0.50 (mN) |     eta0=0.25 (mN) |  comm_max
+   5.0e-01 |      0.2200 (mN=0) |      0.2526 (mN=3) |      0.2547 (mN=4) |  8.88e-16
+   1.0e-01 |      0.2235 (mN=0) |      0.2235 (mN=0) |      0.2235 (mN=0) |  8.88e-16
+   1.0e-02 |      0.2267 (mN=0) |      0.2267 (mN=0) |      0.2267 (mN=0) |  8.88e-16
+   1.0e-04 |      0.2271 (mN=0) |      0.2271 (mN=0) |      0.2271 (mN=0) |  8.88e-16
+   1.0e-06 |      0.2271 (mN=0) |      0.2271 (mN=0) |      0.2271 (mN=0) |  8.88e-16
+
+  p = 2 (g_u = g_p = 0, strictly local D_SS^loc, aggregate h_{perp,A(r)}):
+       eps |     eta0=0.99 (mN) |     eta0=0.50 (mN) |     eta0=0.25 (mN) |  comm_max
+   5.0e-01 |      0.1282 (mN=0) |      0.1301 (mN=3) |      0.1301 (mN=4) |  3.55e-15
+   1.0e-01 |      0.1262 (mN=0) |      0.1262 (mN=0) |      0.1262 (mN=0) |  3.55e-15
+   1.0e-02 |      0.1256 (mN=0) |      0.1256 (mN=0) |      0.1256 (mN=0) |  3.55e-15
+   1.0e-04 |      0.1255 (mN=0) |      0.1255 (mN=0) |      0.1255 (mN=0) |  3.55e-15
+   1.0e-06 |      0.1255 (mN=0) |      0.1255 (mN=0) |      0.1255 (mN=0) |  3.55e-15
+
+--- 2B. Curved Circular-Arc Gamma_N Outlet (x in [0, x_arc(y)], arc R=0.45 around (0.48, 0.5), 6x6 grid) ---
+  Curved Gamma_N segments: 38, cut vertices touching curved Gamma_N: 8
+   p | Root Rule            | mN_cut | beta_h(no C_mean) | kappa_2(A) |  comm_res | max_hop
+   1 | eta0=0.99 (uncut R)  |      0 |            0.2165 |   3.43e+02 |  1.78e-15 |       2
+   1 | eta0=0.50 (master N) |      4 |            0.2226 |   7.01e+02 |  1.78e-15 |       1
+   1 | eta0=0.25 (master N) |      4 |            0.2670 |   4.68e+02 |  1.78e-15 |       1
+   1 | eta0=0.25 + N-slave  |      0 |            0.2586 |   2.64e+02 |  2.22e-15 |       2
+   2 | eta0=0.99 (uncut R)  |      0 |            0.1334 |   5.74e+02 |  7.11e-15 |       1
+   2 | eta0=0.50 (master N) |      4 |            0.1334 |   3.68e+03 |  5.33e-15 |       0
+   2 | eta0=0.25 (master N) |      4 |            0.1644 |   1.44e+04 |  5.33e-15 |       0
+   2 | eta0=0.25 + N-slave  |      0 |            0.1644 |   1.29e+04 |  7.11e-15 |       1
+
+--- 2C. Exact p=1 Zero-Neumann-Flux Dipole Identity on Curved Gamma_N Master Cut Cells ---
+  Verified 3 interior-to-curved-Gamma_N master cut faces: max|int_{Gamma_N} phi_tilde.n| = 0.00e+00, max|b_h(phi_tilde,q) + |F_e|(q0-q1)| = 1.21e-16
+
+================================================================================================
+TEST 3 (R2-5 / Opus Check E): Pinhole Neumann Aperture Scaling beta_h / beta_cont across w_N/h in [1e-3, 8]
+================================================================================================
+
+--- 3A. Two Fixed Physical Apertures w_N in {0.25, 0.0625} under h-Refinement (p=2, g_u=g_p=0) ---
+
+  Fixed w_N = 0.2500 (asymptotic beta_cont ~ 0.10275, beta_cont/w_N = 0.4110):
+    nx |   w_N/h |     beta_h | beta_h / w_N | beta_h / beta_cont
+     4 |   1.000 | 4.1740e-02 |       0.1670 |             0.4062
+     8 |   2.000 | 8.5368e-02 |       0.3415 |             0.8308
+    16 |   4.000 | 9.9947e-02 |       0.3998 |             0.9727
+    32 |   8.000 | 1.0275e-01 |       0.4110 |             1.0000
+
+  Fixed w_N = 0.0625 (asymptotic beta_cont ~ 0.02569, beta_cont/w_N = 0.4110):
+    nx |   w_N/h |     beta_h | beta_h / w_N | beta_h / beta_cont
+     4 |   0.250 | 5.8174e-03 |       0.0931 |             0.2265
+     8 |   0.500 | 6.8625e-03 |       0.1098 |             0.2671
+    16 |   1.000 | 1.0483e-02 |       0.1677 |             0.4081
+    32 |   2.000 | 2.1680e-02 |       0.3469 |             0.8440
+
+--- 3B. Full Sub-Cell Sweep w_N/h in [1e-3, 4] on nx=8 (p=2, g_u=g_p=0) ---
+     w_N/h |        w_N |     beta_h | beta_h / w_N | beta_h / beta_cont
+     4.000 |   0.500000 | 1.0286e-01 |       0.2057 |             0.5005
+     2.000 |   0.250000 | 8.5368e-02 |       0.3415 |             0.8308
+     1.000 |   0.125000 | 2.0966e-02 |       0.1677 |             0.4081
+     0.500 |   0.062500 | 6.8625e-03 |       0.1098 |             0.2671
+     0.250 |   0.031250 | 2.9050e-03 |       0.0930 |             0.2262
+     0.100 |   0.012500 | 1.0631e-03 |       0.0850 |             0.2069
+     0.010 |   0.001250 | 1.0112e-04 |       0.0809 |             0.1968
+     0.001 |   0.000125 | 1.0063e-05 |       0.0805 |             0.1959

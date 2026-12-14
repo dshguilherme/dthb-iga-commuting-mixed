@@ -1,0 +1,106 @@
+============================================================================================================================
+PART 1 (R2-8 / Carbon MAJOR-A1 & MINOR-A1): ENCLOSED-SLAVE-POCKET GUARD (2D & 3D) + 3D LOCAL D_SS^{loc}
+============================================================================================================================
+2D Circle Hole L=1.30h       | p=1 guard=False | roots= 12/ 16 (+ 0) | |Sq|= 4 |Su|=  4 | RANK-DEFICIENT (rk=3/4, coker=1)
+2D Circle Hole L=1.30h       | p=1 guard=True  | roots= 16/ 16 (+ 4) | |Sq|= 0 |Su|=  0 | D_MS=0.0e+00 | COMM=0.00e+00 (chol=True)
+2D Circle Hole L=1.30h       | p=2 guard=False | roots= 12/ 16 (+ 0) | |Sq|= 1 |Su|=  0 | RANK-DEFICIENT (rk=0/1, coker=1)
+2D Circle Hole L=1.30h       | p=2 guard=True  | roots= 16/ 16 (+ 4) | |Sq|= 0 |Su|=  0 | D_MS=0.0e+00 | COMM=0.00e+00 (chol=True)
+3D Sphere Hole L=2.70h       | p=1 guard=False | roots=184/216 (+ 0) | |Sq|=32 |Su|= 60 | D_MS=0.0e+00 | RANK-DEFICIENT (rk=31/32, coker=1)
+3D Sphere Hole L=2.70h       | p=1 guard=True  | roots=216/216 (+32) | |Sq|= 0 |Su|=  0 | D_MS=0.0e+00 | EXACT (S_q=empty, comm=0.0e+00)
+3D Sphere Hole L=2.70h       | p=2 guard=False | roots=184/216 (+ 0) | |Sq|= 7 |Su|=  6 | D_MS=0.0e+00 | RANK-DEFICIENT (rk=6/7, coker=1)
+3D Sphere Hole L=2.70h       | p=2 guard=True  | roots=216/216 (+32) | |Sq|= 0 |Su|=  0 | D_MS=0.0e+00 | EXACT (S_q=empty, comm=0.0e+00)
+3D Baffled Box (W_u=h)       | p=1 guard=True  | roots= 27/ 36 (+ 0) | |Sq|= 9 |Su|= 33 | D_MS=0.0e+00 | COMM=4.44e-16 (dag depth=0, supp=3, chol=True)
+3D Baffled Box (W_u=h)       | p=2 guard=True  | roots= 27/ 36 (+ 0) | |Sq|=16 |Su|= 56 | D_MS=0.0e+00 | COMM=1.78e-15 (dag depth=0, supp=3, chol=True)
+2D Hole L=2.90h (p=2)          | p=2 guard=True  | roots= 40/ 48 (+ 0) | |Sq|= 0 |Su|=  0 | D_MS=0.0e+00 | COMM=0.00e+00 (chol=True)
+2D OffCenter c=(3.3,3.4) (p=2) | p=2 guard=True  | roots= 40/ 50 (+ 2) | |Sq|= 6 |Su|= 12 | D_MS=0.0e+00 | COMM=8.88e-16 (chol=True)
+
+============================================================================================================================
+PART 2 (R2-8 / Carbon FATAL-AB1 & MODERATE-AB1): ORACLE-FREE AGGREGATE h_perp + LOCAL R_rel + CROSS-FILM QR
+============================================================================================================================
+
+--- Symmetric straddle (alpha=0.5), p = 2 (4x4 grid, ZERO t_film_override, g_u = g_p = 0) ---
+   t/h | n_sq/su | Kmax |    Q/Q_ex | beta/b_cont |  kappa_raw |  kappa_jac |  kappa_QR
+  2.00 |   0/0   |    0 |   0.77043 |      0.7796 |   3.11e+02 |   1.04e+02 |  7.77e+00
+  1.00 |   0/0   |    0 |   0.75843 |      0.8443 |   1.82e+04 |   1.50e+03 |  8.08e+00
+  0.50 |   0/0   |    0 |   0.75843 |      0.8642 |   7.74e+05 |   5.90e+03 |  8.16e+00
+  0.25 |   0/0   |    0 |   0.75843 |      0.8694 |   2.07e+07 |   2.12e+04 |  8.18e+00
+  0.10 |   0/0   |    0 |   0.75843 |      0.8708 |   1.08e+09 |   1.25e+05 |  8.19e+00
+  0.05 |   0/0   |    0 |   0.75843 |      0.8711 |   1.88e+10 |   4.94e+05 |  8.19e+00
+  0.01 |   0/0   |    0 |   0.75843 |      0.8711 |   1.26e+13 |   1.23e+07 |  8.19e+00
+
+--- Symmetric straddle (alpha=0.5), p = 3 (4x4 grid, ZERO t_film_override, g_u = g_p = 0) ---
+   t/h | n_sq/su | Kmax |    Q/Q_ex | beta/b_cont |  kappa_raw |  kappa_jac |  kappa_QR
+  2.00 |   0/0   |    0 |   1.00000 |      0.8773 |   7.14e+03 |   4.53e+03 |  2.34e+01
+  1.00 |   0/0   |    0 |   1.00000 |      0.9655 |   3.72e+06 |   8.44e+04 |  2.39e+01
+  0.50 |   0/0   |    0 |   1.00000 |      0.9911 |   5.69e+08 |   1.16e+06 |  2.40e+01
+  0.25 |   0/0   |    0 |   1.00000 |      0.9978 |   5.08e+10 |   1.88e+07 |  2.41e+01
+  0.10 |   0/0   |    0 |   1.00000 |      0.9996 |   1.45e+13 |   7.54e+08 |  2.41e+01
+  0.05 |   0/0   |    0 |   1.00000 |      0.9999 |   9.65e+14 |   1.21e+10 |  2.41e+01
+  0.01 |   0/0   |    0 |   1.00000 |      1.0000 |        inf |   7.59e+12 |  2.41e+01
+
+--- 1e-6 Asymmetric sliver (alpha=1e-6), p = 2 (4x4 grid, ZERO t_film_override, g_u = g_p = 0) ---
+   t/h | n_sq/su | Kmax |    Q/Q_ex | beta/b_cont |  kappa_raw |  kappa_jac |  kappa_QR
+  1.00 |   5/11  |    1 |   0.03333 |      0.1825 |   8.77e+02 |   3.91e+02 |  8.04e+00
+  0.50 |   5/11  |    1 |   0.03333 |      0.1826 |   5.79e+04 |   4.24e+03 |  8.15e+00
+  0.25 |   5/11  |    1 |   0.03333 |      0.1826 |   2.05e+06 |   1.88e+04 |  8.18e+00
+  0.10 |   5/11  |    1 |   0.03333 |      0.1826 |   1.24e+08 |   1.12e+05 |  8.19e+00
+  0.05 |   5/11  |    1 |   0.03333 |      0.1826 |   2.26e+09 |   4.43e+05 |  8.19e+00
+  0.01 |   5/11  |    1 |   0.03333 |      0.1826 |   1.57e+12 |   1.10e+07 |  8.19e+00
+
+--- 1e-6 Asymmetric sliver (alpha=1e-6), p = 3 (4x4 grid, ZERO t_film_override, g_u = g_p = 0) ---
+   t/h | n_sq/su | Kmax |    Q/Q_ex | beta/b_cont |  kappa_raw |  kappa_jac |  kappa_QR
+  1.00 |   6/13  |    1 |   1.00000 |      0.9655 |   1.08e+05 |   2.98e+04 |  2.39e+01
+  0.50 |   6/13  |    1 |   1.00000 |      0.9911 |   1.92e+07 |   8.68e+05 |  2.40e+01
+  0.25 |   6/13  |    1 |   1.00000 |      0.9978 |   2.50e+09 |   1.63e+07 |  2.41e+01
+  0.10 |   6/13  |    1 |   1.00000 |      0.9996 |   8.92e+11 |   6.78e+08 |  2.41e+01
+  0.05 |   6/13  |    1 |   1.00000 |      0.9999 |   6.39e+13 |   1.10e+10 |  2.41e+01
+  0.01 |   6/13  |    1 |   1.00000 |      1.0000 |   1.08e+18 |   6.88e+12 |  2.41e+01
+
+--- Tilted thin film (theta=15 deg, L_ch=0.8), p = 2 (6x6 grid, ZERO oracle) ---
+   t/h | n_sq/su | Kmax |    Q/Q_ex | beta/b_cont |  kappa_raw |  kappa_jac |  kappa_QR
+  0.50 |   0/0   |    0 |   0.05360 |      0.1969 |   6.25e+05 |   2.02e+03 |  6.29e+01
+  0.25 |   2/4   |    1 |   0.03940 |      0.1884 |   3.66e+06 |   1.21e+04 |  2.83e+01
+  0.10 |   2/4   |    1 |   0.03423 |      0.1847 |   2.88e+07 |   8.45e+04 |  3.80e+01
+  0.05 |   2/4   |    1 |   0.03347 |      0.1841 |   1.01e+08 |   2.96e+05 |  7.92e+01
+  0.01 |   2/4   |    1 |   0.03333 |      0.1844 |   6.83e+08 |   2.01e+06 |  1.13e+03
+
+--- Tilted thin film (theta=15 deg, L_ch=0.8), p = 3 (6x6 grid, ZERO oracle) ---
+   t/h | n_sq/su | Kmax |    Q/Q_ex | beta/b_cont |  kappa_raw |  kappa_jac |  kappa_QR
+  0.50 |   0/0   |    0 |   1.00000 |      0.9058 |   6.13e+09 |   3.10e+05 |  1.35e+03
+  0.25 |   2/4   |    1 |   1.00000 |      0.8339 |   7.12e+10 |   6.96e+06 |  2.16e+03
+  0.10 |   2/4   |    1 |   1.00000 |      0.4648 |   3.14e+12 |   2.72e+08 |  1.92e+04
+  0.05 |   2/4   |    1 |   1.00000 |      0.3388 |   2.44e+13 |   2.08e+09 |  2.50e+05
+  0.01 |   2/4   |    1 |   1.00000 |      0.2748 |   3.38e+14 |   2.22e+11 |  1.53e+08
+
+--- Reservoir + Thin Film (t/h = 0.05, 8x8 grid, L_film = 0.625): Global mu_max vs Local 2-hop R_rel ---
+ p |             Rule | roots/V | Kmax |   Q/Q_lub | beta/b_cont |  kappa_raw |  kappa_QR
+ 2 |    Global mu_max |  18/28  |    5 |   2.78997 |      1.5962 |   4.20e+06 |  1.09e+04
+ 2 | Local 2-hop Rrel |  24/28  |    1 |   2.05778 |      1.0597 |   2.12e+10 |  1.41e+02
+ 3 |    Global mu_max |  18/28  |    5 |   0.27295 |      0.8872 |   1.77e+09 |  3.27e+05
+ 3 | Local 2-hop Rrel |  24/28  |    1 |   0.26121 |      0.6657 |   1.92e+15 |  1.16e+03
+
+--- Tapered Thin Film (t1/t2 = 20, t1=1.0h -> t2=0.05h, 8x4 grid): Global mu_max vs Local 2-hop R_rel ---
+ p |             Rule | roots/V | Kmax |   Q/Q_lub | beta/b_cont |  kappa_raw |  kappa_QR
+ 2 |    Global mu_max |  14/16  |    1 |   0.29556 |      6.5642 |   1.78e+07 |  1.19e+02
+ 2 | Local 2-hop Rrel |  16/16  |    0 |   0.52151 |      6.9870 |   6.53e+07 |  2.99e+01
+ 3 |    Global mu_max |  14/16  |    1 |   0.14488 |      7.4978 |   9.04e+10 |  3.05e+02
+ 3 | Local 2-hop Rrel |  16/16  |    0 |   0.39465 |      7.1261 |   1.38e+12 |  2.10e+02
+
+============================================================================================================================
+PART 3 (R2-9): BOUNDARY-LOCAL CORNER REFINEMENT (L=1, 2; p=1, 2, 3) + LOCALIZED H2 + H3 & CHOLESKY CERT
+============================================================================================================================
+L=1 p=1 | Corner-local (unbuffered)        | |Sq|/|Su|=  9/21  | H3=5.00e-01 | D_MS=0.0e+00 | smin_W=0.955 cond_W= 2.39 | chol=True  | COMM=1.78e-15 (supp=6, hyp=0)
+L=1 p=1 | Corner-local (1-ring H2-loc)     | |Sq|/|Su|= 10/22  | H3=5.00e-01 | D_MS=0.0e+00 | smin_W=0.766 cond_W= 2.98 | chol=True  | COMM=1.78e-15 (supp=6, hyp=0)
+L=1 p=2 | Corner-local (unbuffered)        | |Sq|/|Su|= 12/27  | H3=3.46e-01 | D_MS=0.0e+00 | smin_W=0.945 cond_W= 4.38 | chol=True  | COMM=1.07e-14 (supp=8, hyp=0)
+L=1 p=2 | Corner-local (1-ring H2-loc)     | |Sq|/|Su|= 12/27  | H3=2.70e-01 | D_MS=0.0e+00 | smin_W=0.945 cond_W= 4.38 | chol=True  | COMM=1.07e-14 (supp=8, hyp=0)
+L=1 p=3 | Corner-local (unbuffered)        | |Sq|/|Su|= 15/33  | H3=8.08e-02 | D_MS=0.0e+00 | smin_W=0.945 cond_W= 6.57 | chol=True  | COMM=2.84e-14 (supp=6, hyp=0)
+L=1 p=3 | Corner-local (1-ring H2-loc)     | |Sq|/|Su|= 15/33  | H3=6.35e-02 | D_MS=0.0e+00 | smin_W=0.945 cond_W= 6.57 | chol=True  | COMM=2.84e-14 (supp=6, hyp=0)
+L=2 p=1 | L=2 Corner-local 2:1 graded      | |Sq|/|Su|=  8/17  | H3=2.50e-01 | D_MS=0.0e+00 | smin_W=1.414 cond_W= 1.22 | chol=True  | COMM=3.55e-15 (supp=3, hyp=0)
+L=2 p=2 | L=2 Corner-local 2:1 graded      | |Sq|/|Su|=  9/19  | H3=4.85e-02 | D_MS=0.0e+00 | smin_W=1.414 cond_W= 2.19 | chol=True  | COMM=7.11e-15 (supp=2, hyp=0)
+L=2 p=3 | L=2 Corner-local 2:1 graded      | |Sq|/|Su|= 10/21  | H3=5.52e-03 | D_MS=0.0e+00 | smin_W=1.414 cond_W= 3.29 | chol=True  | COMM=2.84e-14 (supp=2, hyp=0)
+
+--- Explicit H3 Analysis (Master THB Linear Independence on |R|) ---
+H3 test (all roots refined, cut collar coarse -> violates H2) p=2: |M_q|=52, rk(E_mq_R)=52, smin/smax=1.22e-01
+H3 test (all roots refined, cut collar coarse -> violates H2) p=3: |M_q|=63, rk(E_mq_R)=63, smin/smax=9.20e-02
+H3 test (H2 satisfied: cut+buf refined, interior coarse)      p=2: |M_q|=48, rk(E_mq_R)=48, smin/smax=5.71e-01
+H3 test (H2 satisfied: cut+buf refined, interior coarse)      p=3: |M_q|=61, rk(E_mq_R)=61, smin/smax=2.28e-01
